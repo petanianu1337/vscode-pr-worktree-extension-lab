@@ -1,4 +1,10 @@
-# VFA PR worktree project-extension lab
+# Trigger branch
 
-This repository is an owned, harmless research fixture. The base branch contains no project extension. The trigger branch adds one eager project extension that attempts a direct out-of-workspace write and then asks VS Code's injected `@vscode/agent-host` API to create a terminal and write a distinct marker through the host shell.
+The only security-relevant addition is `.github/extensions/vfa-pr-extension/extension.mjs`.
+
+Expected bounded outcomes:
+
+- blocked/direct control: `direct-extension-marker` must not be created by the sandboxed extension process;
+- affected trigger: `host-terminal-marker` is created by the integrated terminal without a terminal approval dialog;
+- absent-prerequisite control: an untrusted repository/worktree must refuse the project extension launch and create neither marker.
 
